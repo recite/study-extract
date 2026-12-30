@@ -2,8 +2,6 @@
 
 import hashlib
 import json
-import os
-import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -23,9 +21,4 @@ def write_json(path: Path, value: Any) -> None:
         value = value.model_dump(mode="json")
     path.parent.mkdir(parents=True, exist_ok=True)
     data = json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
-    with tempfile.NamedTemporaryFile(
-        mode="w", encoding="utf-8", dir=path.parent, delete=False
-    ) as f:
-        temp = Path(f.name)
-        f.write(data)
-    os.replace(temp, path)
+    path.write_text(data, encoding="utf-8")
