@@ -21,4 +21,4 @@ build:
 check: lint test build
 
 ci-docker:
-	COPYFILE_DISABLE=1 tar --exclude='__pycache__' -cf - src tests pyproject.toml README.md LICENSE | docker run --rm -i -w /tmp/check python:3.13-slim sh -c 'tar -xf - && pip install uv && uv sync && .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy src && .venv/bin/pytest && .venv/bin/python -m build --no-isolation'
+	COPYFILE_DISABLE=1 tar --exclude='__pycache__' -cf - src tests pyproject.toml README.md LICENSE | docker run --rm -i -w /tmp/check python:3.14-slim sh -c 'tar -xf - && pip install uv && uv sync && .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy src && .venv/bin/pytest && .venv/bin/python -m build --no-isolation'
