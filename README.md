@@ -11,7 +11,7 @@ occurs; it does not prove that the text supports the extracted value.
 
 ## Start
 
-Requires Python 3.11+ and uv. PDF ingestion uses pypdf; scanned pages are flagged
+Requires Python 3.14+ and uv. PDF ingestion uses pypdf; scanned pages are flagged
 for OCR rather than silently treated as empty evidence.
 
 ```sh

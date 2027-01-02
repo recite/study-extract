@@ -56,7 +56,7 @@ class ReferenceRecord(StrictModel):
     kind: Kind
     anchors: dict[str, list[Scalar]] = Field(min_length=1)
     expected: dict[str, ExpectedCell] = Field(min_length=1)
-    origin: "ReferenceOrigin | None" = None
+    origin: ReferenceOrigin | None = None
 
     @model_validator(mode="after")
     def validate_fields_and_anchors(self) -> Self:
